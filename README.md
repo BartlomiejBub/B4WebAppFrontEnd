@@ -29,7 +29,7 @@ Hello, this is a full-stack diet application project created by a student of AGH
 - **Backend:** Java 25, Spring Boot 4, Maven, Spring Data JPA (Hibernate), Spring Security, Spring Mail (JavaMailSender)
 - **Database:** PostgreSQL
 - **Frontend:** Angular 21, TypeScript, HTML, CSS
-- **Tests:** Vitest (frontend), JUnit 5 (backend)
+- **Tests:** Vitest (frontend); backend unit tests (JUnit 5, Mockito) are in progress
 
 ## Repositories
 - **Backend:** [B4WebAppBackEnd](https://github.com/BartlomiejBub/B4WebAppBackEnd)
@@ -98,6 +98,7 @@ To stop the app run `docker compose down`, and to also delete the database data 
 
 ## Roadmap
 - Token-based authentication (JWT) and a stronger security setup overall
+- Unit and integration tests for the backend (JUnit 5, Mockito)
 - Cleaner services in the backend, where possible
 - Home page with useful information, once the app is live on the internet
 - Exercises and Training section, similar to the one in my [mobile app](https://github.com/BartlomiejBub/B4FitMobile)
