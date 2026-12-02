@@ -17,13 +17,13 @@ export class GoalsService {
   }
 
   public getGoals(): void {
-    this.http.get<UserGoals>(`${this.apiServerUrl}user/${localStorage.getItem("userID")}/goals`).subscribe((response) => {
+    this.http.get<UserGoals>(`${this.apiServerUrl}user/me/goals`).subscribe((response) => {
       this.goals.set(response);
     });
   }
 
   public saveGoals(goals: UserGoals): Observable<UserGoals> {
-    return this.http.put<UserGoals>(`${this.apiServerUrl}user/${localStorage.getItem("userID")}/goals`, goals).pipe(
+    return this.http.put<UserGoals>(`${this.apiServerUrl}user/me/goals`, goals).pipe(
       tap((response) => this.goals.set(response))
     );
   }

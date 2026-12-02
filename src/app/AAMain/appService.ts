@@ -40,11 +40,11 @@ export class AppService {
     return this.loggedUser() !== null;
   }
 
-  // some session variables that help about identyfying client - nothing is confirmed with tokens yet but it will be !!!!
-  public setSession(login: string, role: string, userID: number): void {
+  public setSession(login: string, role: string, userID: number, token: string): void {
     localStorage.setItem('logged_user', login);
     localStorage.setItem('role', role);
     localStorage.setItem('userID', userID.toString());
+    localStorage.setItem('token', token); 
     this.loggedUser.set(login); 
   }
 

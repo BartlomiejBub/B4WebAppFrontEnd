@@ -83,7 +83,7 @@ export class RecipeViewComponent {
   }
 
   public onAddRecipeSubmit(): void {
-    this.recipeService.addRecipe(this.newRecipe, Number(localStorage.getItem('userID')), this.selectedRecipeProducts, this.weights).subscribe({
+    this.recipeService.addRecipe(this.newRecipe, this.selectedRecipeProducts, this.weights).subscribe({
       next: () => {
         this.recipeService.getRecipes();
         this.selectedRecipeProducts = [];

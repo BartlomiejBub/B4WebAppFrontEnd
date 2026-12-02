@@ -48,14 +48,14 @@ export class RecipeService {
     return this.http.post<any>(`${this.apiServerUrl}` + `recipesByUser/add`, request);
   }
 
-  public addRecipe(recipe: Recipe, userID: number, productList: number[], weights: number[]): Observable<Recipe>{
+  public addRecipe(recipe: Recipe, productList: number[], weights: number[]): Observable<Recipe>{
     const recipeAddRequest: RecipeAddRequest = {
       recipe: recipe,
       productIDs: productList,
       weights: weights
     }
 
-    return this.http.post<any>(`${this.apiServerUrl}` + `recipe/${userID}`, recipeAddRequest);
+    return this.http.post<any>(`${this.apiServerUrl}` + `recipe`, recipeAddRequest);
   }
 
   public deleteRecipe(recipeID: number): Observable<void>{

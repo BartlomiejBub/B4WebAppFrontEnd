@@ -36,7 +36,7 @@ export class AppComponent {
           this.toast.success(T.login.loggedInAs(response.login));
           this.router.navigate(['/home']);
           this.closeLoginModal();
-          this.appService.setSession(response.login, response.userRole, response.userID);
+          this.appService.setSession(response.login, response.userRole, response.userID, response.token);
         } else if(response.response === "WRONG PASSWORD"){
           this.toast.error(T.login.wrongPassword);
         } else {

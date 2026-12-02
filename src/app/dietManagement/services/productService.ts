@@ -32,8 +32,8 @@ export class ProductService {
     });
   }
 
-  public addProduct(product: Product, userID: number): Observable<Product>{
-    return this.http.post<any>(`${this.apiServerUrl}` + `product/${userID}`, product);
+  public addProduct(product: Product): Observable<Product>{
+    return this.http.post<any>(`${this.apiServerUrl}` + `product`, product);
   }
 
   public deleteProduct(productId: number): Observable<void>{
@@ -45,9 +45,9 @@ export class ProductService {
   }
 
   public getProductsByUser(): void {
-    this.http.get<any>(`${this.apiServerUrl}` + `productsByUser/${localStorage.getItem("userID")}/${this.appService.currentDateString()}`).subscribe((response) => {
+    this.http.get<any>(`${this.apiServerUrl}` + `productsByUser/${this.appService.currentDateString()}`).subscribe((response) => {
       this.consumedProducts.set(response);
-        this.http.get<any>(`${this.apiServerUrl}` + `recipesByUser/${localStorage.getItem("userID")}/${this.appService.currentDateString()}`).subscribe((response) => {
+        this.http.get<any>(`${this.apiServerUrl}` + `recipesByUser/${this.appService.currentDateString()}`).subscribe((response) => {
           this.consumedRecipes.set(response);
           this.calculateMacrosForDay();
         });

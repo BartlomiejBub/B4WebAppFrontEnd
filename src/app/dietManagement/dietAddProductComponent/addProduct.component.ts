@@ -73,7 +73,7 @@ export class AddProductComponent {
       userID: Number(localStorage.getItem('userID'))
     };
 
-    this.productService.addProduct(newProduct, Number(localStorage.getItem('userID'))).subscribe({
+    this.productService.addProduct(newProduct).subscribe({
       next: () => {
         this.productService.getProducts();
         this.addProductModalClose();
