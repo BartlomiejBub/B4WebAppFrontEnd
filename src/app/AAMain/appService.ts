@@ -59,6 +59,7 @@ export class AppService {
     localStorage.removeItem('logged_user');    
     localStorage.removeItem('role');
     localStorage.removeItem('userID');
+    localStorage.removeItem('token');
     this.loggedUser.set(null); 
   }
 
