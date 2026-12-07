@@ -19,17 +19,18 @@ Hello, this is a full-stack diet application project created by a student of AGH
 ## Technical highlights
 - Three-layer backend architecture (controller → service → repository) with a REST API for every entity
 - Registration with email verification, and a scheduled job (`@Scheduled`) that deletes expired verification tokens
+- Stateless token-based authentication (JWT): a Spring Security filter checks the token, and an Angular HTTP interceptor sends it with every request
 - Macros calculated from portion sizes and product weights
 - Daily goals calculator based on the Mifflin-St Jeor formula
 - Single-page application with Angular signals, route guards and toast notifications
 - Two languages (Polish / English)
-- Unit tests (Vitest), including tests of the calorie calculator algorithm
+- Unit tests: Vitest on the frontend (including the calorie calculator algorithm), and JUnit with Mockito on the backend (services tested with mocked repositories)
 
 ## Tech stack
 - **Backend:** Java 25, Spring Boot 4, Maven, Spring Data JPA (Hibernate), Spring Security, Spring Mail (JavaMailSender)
 - **Database:** PostgreSQL
 - **Frontend:** Angular 21, TypeScript, HTML, CSS
-- **Tests:** Vitest (frontend); backend unit tests (JUnit 5, Mockito) are in progress
+- **Tests:** Vitest (frontend); JUnit 6 and Mockito (backend)
 
 ## Repositories
 - **Backend:** [B4WebAppBackEnd](https://github.com/BartlomiejBub/B4WebAppBackEnd)
@@ -39,7 +40,9 @@ Hello, this is a full-stack diet application project created by a student of AGH
 ## Backend
 The project has two parts. The first one is the Backend "B4WebAppBackEnd". It was made in Java, generated with Spring Initializr using the Spring Boot framework and built with Maven, and set up to store all the data needed by the application to work, and also set up to communicate with requests from the frontend by giving each entity (table) its own REST controller, which is getting (or sending) some raw data, that is then (or earlier) prepared by services and saved (or earlier retrieved from) directly to the database.
 
-So it follows a basic three-layer architecture (controller → service → repository) for this kind of API. The database contains users, products and recipes, and also junction tables which hold the relations (many to many) between those tables. Additionally it also has packages that help the application work safely and provide some extra features (the security, registration and email verification packages). The security part is currently basic, and token-based authentication (JWT) is planned.
+So it follows a basic three-layer architecture (controller → service → repository) for this kind of API. The database contains users, products and recipes, and also junction tables which hold the relations (many to many) between those tables. Additionally it also has packages that help the application work safely and provide some extra features (the security, registration and email verification packages). Authentication is stateless and token-based (JWT): after logging in, the frontend sends the token with every request, and a filter in Spring Security checks it before the request reaches a controller.
+
+The services are covered by unit tests written with JUnit and Mockito. The repositories are replaced with Mockito mocks, so the tests check only the service logic (for example the macro calculation) and run without a database.
 
 The database diagram is below, so everybody can see how it looks without browsing the files:
 
@@ -89,6 +92,17 @@ To stop the app run `docker compose down`, and to also delete the database data 
    ```
    Then open `http://localhost:4200` in your browser.
 
+### Running the tests
+- **Backend service unit tests** (JUnit + Mockito, no database needed):
+  ```bash
+  ./mvnw test -Dtest='*ServiceTest'
+  ```
+  `./mvnw test` runs all backend tests, including `ApkaBazaDanych2ApplicationTests`, which starts the whole Spring context and therefore needs the PostgreSQL database from the manual setup.
+- **Frontend unit tests** (Vitest):
+  ```bash
+  npm test
+  ```
+
 ## Strengths
 - Minimalistic and clean design
 - Many features for the user (more will be added)
@@ -97,8 +111,8 @@ To stop the app run `docker compose down`, and to also delete the database data 
 - Potential for adding many new features and continuing to upgrade the application
 
 ## Roadmap
-- Token-based authentication (JWT) and a stronger security setup overall
-- Unit and integration tests for the backend (JUnit 5, Mockito)
+- A stronger security setup overall
+- More backend tests: unit tests for the remaining services and integration tests
 - Cleaner services in the backend, where possible
 - Home page with useful information, once the app is live on the internet
 - Exercises and Training section, similar to the one in my [mobile app](https://github.com/BartlomiejBub/B4FitMobile)
